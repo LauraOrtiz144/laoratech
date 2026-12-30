@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laora Tech | Agendas, páginas web y soporte técnico en Bogotá</title>
+<meta name="description" content="Agendas de citas, páginas web, automatizaciones y soporte técnico para negocios y hogares en Bogotá. A domicilio o de forma remota.">
+<meta name="theme-color" content="#0A070C">
+<meta property="og:title" content="Laora Tech">
+<meta property="og:description" content="Tu negocio en línea y tus equipos al día.">
+<meta property="og:image" content="assets/laora-tech-horizontal-oscuro.png">
+<link rel="icon" href="assets/laora-tech-perfil.png">
+<style>
+@font-face{font-family:Unbounded;src:url(assets/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Cormorant G";src:url(assets/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DM S";src:url(assets/dmsans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Dancing;src:url(assets/dancing.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Playfair;src:url(assets/playfair.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Vibes;src:url(assets/greatvibes.woff2) format("woff2");font-display:swap}
+:root{--negro:#0A070C;--morado:#4A1A8C;--lila:#D9C8F2;--rojo:#C9183A;--oro:#E8B84B;--gris:#5C5266;--curva:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:#fff;background:var(--negro);overflow-x:clip}
+h1,h2,h3.g{font-family:Unbounded,Figtree,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.15rem,4.5vw,4rem);font-weight:600;line-height:1.08}
+h2{font-size:clamp(1.75rem,3.7vw,3.1rem);font-weight:600;line-height:1.12}
+h3.g{font-size:clamp(1.4rem,2.5vw,2.15rem);font-weight:600;line-height:1.16}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:6px}
+.ancho{width:min(1180px,100% - 40px);margin-inline:auto}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px;z-index:99}
+#fondo{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:radial-gradient(90% 80% at 80% 20%,#4A1A8C,transparent),radial-gradient(70% 70% at 90% 90%,#8E1230,transparent),#0A070C}
+.velo{position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,7,12,.72),rgba(10,7,12,.12) 75%)}
+
+header{position:fixed;inset:0 0 auto;z-index:30;transition:background .35s}
+header.baja{background:rgba(10,7,12,.985)}
+header .ancho{display:flex;align-items:center;gap:28px;height:74px}
+.logo{height:44px;width:auto;display:block;margin-left:-6px}
+nav{margin-left:auto;display:flex;gap:26px}
+nav a{text-decoration:none;font-weight:500;padding:8px 0;background:linear-gradient(var(--oro),var(--oro)) 0 100%/0 2px no-repeat;transition:background-size .35s var(--curva)}
+nav a:hover{background-size:100% 2px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:999px;background:var(--oro);color:#1B1206;font-weight:700;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:color .3s,scale .2s var(--curva)}
+.boton::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:0;height:0;border-radius:50%;background:#fff;translate:-50% -50%;transition:width .5s var(--curva),height .5s var(--curva)}
+.boton:hover::before{width:560px;height:560px}.boton:active{scale:.97}
+header .boton{min-height:44px;padding:8px 20px}
+.enlace{font-weight:600;text-underline-offset:7px;text-decoration-color:var(--oro);text-decoration-thickness:2px;padding:12px 0}
+
+/* portada */
+.portada{min-height:min(100svh,900px);display:grid;align-items:center;padding:110px 0 60px;overflow:clip}
+.portada .ancho{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:40px;align-items:center}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+h1 .ln>span{display:block;animation:sube 1s var(--curva) both;animation-delay:calc(var(--i)*.11s + .1s)}
+@keyframes sube{from{transform:translateY(110%) rotate(3deg)}}
+.entrada{margin:26px 0 32px;font-size:1.2rem;max-width:42ch;color:#EFE8F7}
+.acciones{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.duo{position:relative;height:590px;perspective:1300px}
+.duo .fono{position:absolute;transition:transform .5s var(--curva)}
+.duo .a{--w:262px;left:0;top:6px;transform:rotateY(calc(16deg + var(--mx,0)*7deg)) rotateX(calc(4deg - var(--my,0)*5deg)) rotate(-4deg);z-index:2}
+.duo .b{--w:238px;right:0;top:86px;transform:rotateY(calc(-14deg + var(--mx,0)*11deg)) rotateX(calc(4deg - var(--my,0)*7deg)) rotate(5deg)}
+
+/* celular */
+.fono{--w:290px;width:var(--w);height:calc(var(--w)*2.02);font:400 calc(var(--w)/24)/1.35 "DM S",Figtree,sans-serif;background:#050406;border-radius:2.9em;padding:.62em;box-shadow:0 0 0 1px #54495F,0 3em 5em -2em #000;flex:none}
+.pant{height:100%;border-radius:2.35em;overflow:hidden;position:relative;background:#fff;color:#1d181c}
+.vista{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column}
+.cab{height:5.6em;flex:none;background-color:var(--c1);background-image:radial-gradient(circle,var(--c2) .16em,transparent .2em),radial-gradient(circle,var(--c2) .1em,transparent .14em);background-size:3em 2.4em,3em 2.4em;background-position:0 0,1.5em 1.2em}
+.sello{width:5.4em;height:5.4em;border-radius:50%;margin:-2.9em auto 0;flex:none;border:.22em solid #fff;object-fit:cover;background:#fff;position:relative;display:block;box-shadow:0 .4em 1.2em rgba(0,0,0,.14)}
+.nom{text-align:center;font-size:2.35em;line-height:1.2;margin-top:.08em}
+.lema{text-align:center;color:#6d666b;font-size:.92em}
+.cuerpo{padding:.8em .95em 0;flex:1;min-height:0;display:flex;flex-direction:column}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;font-size:.76em;color:#6d666b;margin-bottom:1em}
+.prog span{border-top:.24em solid #ddd6d2;padding-top:.35em}.prog .on{border-color:var(--ac);color:#1d181c}
+.preg{font-size:1.42em;font-weight:700;margin-bottom:.5em;line-height:1.15}
+.srv{display:flex;align-items:center;gap:.7em;width:100%;text-align:left;background:#fff;border:1px solid #ddd8d2;border-radius:.75em;padding:.68em .8em;margin-bottom:.5em;font-size:.95em;transition:border-color .2s,box-shadow .2s}
+.srv b{display:block;font-weight:600}.srv small{color:#6d666b;font-size:.84em}.srv i{margin-left:auto;font-style:normal;font-weight:700;color:var(--pr,#1d181c);white-space:nowrap;font-size:.88em}
+.srv.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.dias{display:flex;gap:.4em;margin-bottom:.8em}
+.dias button{flex:1;border:1px solid #ddd8d2;background:#fff;border-radius:.7em;padding:.45em 0;text-align:center;font-size:.8em;line-height:1.25}
+.dias b{display:block;font-size:1.6em}
+.dias .sel,.hs .sel{background:var(--ac);color:#fff;border-color:var(--ac)}
+.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em}
+.hs button{border:1px solid #ddd8d2;background:#fff;border-radius:.6em;padding:.65em 0;font-size:.82em;font-weight:600}
+.accion{display:block;width:100%;text-align:center;background:var(--ac);color:#fff;font-weight:700;border-radius:.7em;padding:.85em;margin:auto 0 1.4em;transition:opacity .2s}
+.accion:disabled{opacity:.38;cursor:default}
+.campo{border:1px solid #ddd8d2;background:#fff;border-radius:.7em;padding:.75em .85em;margin-bottom:.6em}
+.campo small{display:block;color:#6d666b;font-size:.78em}
+/* temas */
+.t-brillo{--c1:#1b1a1b;--c2:#5c5a5a;--ac:#1b1a1b;background:#F7F2EA}.t-brillo .nom{font-family:Vibes;font-size:2.7em}.t-brillo .preg,.t-brillo .srv b,.t-brillo .dias b{font-family:"Cormorant G",serif;font-weight:600}.t-brillo .srv b{font-size:1.18em;line-height:1.1}.t-brillo .preg{font-size:1.7em}
+.t-mahala{--c1:#4f9e8d;--c2:#8cc4b7;--ac:#2f7c6b;--pr:#2f7c6b;background:#F5F6F8}.t-mahala .nom{font-family:Dancing;font-weight:600}.t-mahala .preg{font-family:Playfair,serif}
+.t-barba{--c1:#0f0d0b;--c2:#6b5526;--ac:#C99B38;--pr:#E2BE6D;background:#171410;color:#F5EFE2}.t-barba .nom{font-family:Unbounded;font-weight:600;font-size:1.35em;margin:.45em 0 .1em;letter-spacing:-.03em;color:#E2BE6D}.t-barba .lema,.t-barba .srv small,.t-barba .prog{color:#BFB49F}.t-barba .prog .on{color:#fff}.t-barba .prog span{border-top-color:#463C2B}.t-barba .prog .on{border-top-color:var(--ac)}.t-barba .srv,.t-barba .hs button{background:#221D16;border-color:#463C2B}.t-barba .accion,.t-barba .hs .sel{background:var(--ac);color:#17120A}
+.t-barba .sello{border-color:#C99B38;background:#0f0d0b;padding:.95em}
+.promo{border:1px dashed #C99B38;border-radius:.7em;padding:.6em .8em;margin-bottom:.7em;font-size:.88em;color:#F2DDAA}
+
+/* así funciona */
+.demo{padding:clamp(80px,10vw,130px) 0}
+.demo .intro,.sub{max-width:54ch;margin-top:18px;font-size:1.13rem;color:#EFE8F7}
+.escena{display:grid;grid-template-columns:minmax(0,.9fr) auto auto;gap:clamp(24px,3.6vw,52px);align-items:center;margin-top:48px}
+.guia{list-style:none;padding:0;display:grid;gap:6px}
+.guia button{width:100%;text-align:left;padding:15px 18px 15px 22px;border-radius:14px;position:relative;transition:background .35s;display:block}
+.guia button::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:rgba(255,255,255,.28)}
+.guia button::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--oro);scale:1 0;transform-origin:top;transition:scale .6s var(--curva)}
+.guia .on{background:rgba(10,7,12,.62)}.guia .on::after{scale:1 1}
+.guia b{font-size:1.16rem;display:block}.guia span{color:#E3D9EE;font-size:1rem}
+.colf{text-align:center}.colf>p{font-weight:600;margin-bottom:14px}
+.colf .fono{text-align:left;transition:scale .6s var(--curva),filter .6s}.colf.quieta .fono{scale:.93;filter:brightness(.55)}
+.entra{animation:entra .5s var(--curva)}@keyframes entra{from{transform:translateX(18%);opacity:0}}
+.toque{position:absolute;width:3.4em;height:3.4em;border-radius:50%;background:rgba(201,24,58,.45);border:2px solid #C9183A;translate:-50% -50%;pointer-events:none;z-index:9;animation:toque .6s forwards}
+@keyframes toque{0%{scale:1.7;opacity:0}45%{scale:.8;opacity:1}100%{scale:1.3;opacity:0}}
+.otra{margin-top:22px}
+.pcab{background:#4f9e8d;color:#fff;padding:2.1em 1.1em 1em;display:flex;align-items:center;gap:.7em;flex:none}
+.pcab img{width:2.9em;height:2.9em;border-radius:50%}.pcab b{font:700 1.25em Playfair,serif;display:block}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin-bottom:.8em}
+.res div{background:#fff;border-radius:.8em;padding:.6em .8em;font-size:.8em;color:#5f5a5e}.res b{display:block;font-size:1.6em;color:#1d181c;font-variant-numeric:tabular-nums}
+.tarj{background:#fff;border-left:.32em solid #4f9e8d;border-radius:.7em;padding:.65em .8em;margin-bottom:.5em;font-size:.9em}
+.tarj b{display:block}.tarj small{color:#5f5a5e;font-size:.9em}
+.tarj .fila2{display:flex;gap:.4em;margin-top:.5em}.tarj .fila2 span{font-size:.8em;font-weight:700;border-radius:.5em;padding:.35em .7em;background:#E4F1EE;color:#1f5d50}
+.tarj.nva{border-color:var(--rojo);animation:cae .8s var(--curva)}@keyframes cae{from{transform:translateY(-60%) scale(.9);opacity:0}}
+.notif{position:absolute;left:.7em;right:.7em;top:.8em;z-index:5;background:#1d181c;color:#fff;border-radius:1em;padding:.75em .9em;font-size:.9em;animation:notif 4.2s var(--curva) both}
+@keyframes notif{0%{transform:translateY(-160%)}10%,86%{transform:none}100%{transform:translateY(-160%)}}
+
+/* trabajos: láminas que se apilan */
+.trabajos{padding:clamp(60px,8vw,100px) 0}
+.pila{margin-top:52px;display:grid;gap:40px}
+.lam{position:sticky;top:92px;border-radius:32px;min-height:min(640px,calc(100svh - 116px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(28px,4vw,56px);overflow:hidden;transform-origin:50% 0;box-shadow:0 -18px 50px rgba(0,0,0,.4)}
+.l1{background:var(--morado)}.l2{background:#16110B;border:1px solid #6B5526}.l3{background:#A81231;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+.lam p{margin-top:16px;max-width:46ch;color:#F6EFFB}
+.lam dl{margin-top:22px;display:grid;gap:12px}.lam dt{font-weight:700;color:#FFDE94}.lam dd{margin:0;max-width:46ch}
+.par{display:flex;justify-content:center;gap:18px;align-items:center}
+.par .fono{--w:clamp(186px,18.5vw,236px)}.par .fono:nth-child(2){translate:0 34px}.par .fono:first-child{translate:0 -20px}
+.tvcel{display:flex;align-items:center;min-width:0}
+.tv{flex:1;min-width:0;background:#F1F2F6;color:#23253B;border:10px solid #0B0A10;border-radius:16px;font:400 clamp(.72rem,1.02vw,.92rem)/1.3 Figtree;margin-right:-34px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.tv header{all:unset;display:flex;justify-content:space-between;align-items:center;background:#23253B;color:#fff;padding:1em 3.4em 1em 1.2em;font-size:1.1em}
+.tv header b{font-size:1.25em}.tv table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tv th{text-align:left;padding:.8em .6em;color:#51546D;font-weight:600;font-size:.88em}.tv td{padding:.85em .6em;border-top:1px solid #D9DBE5;font-weight:600;transition:background .5s,color .5s}
+.tv th:first-child,.tv td:first-child{padding-left:1.2em}.tv th:last-child,.tv td:last-child{padding-right:3.6em}
+.tv .rojo td{background:#C9183A;color:#fff}.tv .listo td{color:#17663F;background:#E3F3EA}
+.tvcel .fono{--w:clamp(168px,15.5vw,204px);z-index:2;translate:0 26px}
+.kcab{background:#23253B;color:#fff;padding:2.1em 1.1em .9em}.kcab b{font-size:1.2em;display:block}
+.kv{background:#F1F2F6}
+.kt{background:#fff;border-radius:.9em;padding:.8em;margin-bottom:.6em;border:1px solid #D9DBE5}.kt.rojo{border-color:#C9183A;background:#FDEBEE}
+.kt b{font-size:1.12em}.kt small{display:block;color:#51546D}
+.kt button{width:100%;margin-top:.6em;background:#23253B;color:#fff;font-weight:700;border-radius:.6em;padding:.7em}.kt .fin{color:#17663F;font-weight:700;margin-top:.5em}
+.cam{display:flex;gap:.4em;margin-bottom:.7em}.cam button{flex:1;padding:.5em;border-radius:.6em;border:1px solid #C5C8D6;font-weight:600;background:#fff}.cam [aria-pressed=true]{background:#A81231;color:#fff;border-color:#A81231}
+
+/* proceso */
+.proceso{background:#fff;color:#1A1220;padding:clamp(80px,10vw,130px) 0}
+.pasos{list-style:none;padding:0;margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative;counter-reset:p}
+.pasos::before,.pasos::after{content:"";position:absolute;left:0;right:0;top:25px;height:4px;border-radius:4px;background:#E6DDF1}
+.pasos::after{background:linear-gradient(90deg,var(--morado),var(--rojo));transform-origin:0 50%;transform:scaleX(var(--av,0))}
+.pasos li{counter-increment:p}.pasos li::before{content:counter(p);position:relative;z-index:1;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--morado);color:#fff;font:600 1.15rem Unbounded;margin-bottom:22px;box-shadow:0 0 0 8px #fff}
+.pasos h3{font-size:1.25rem;line-height:1.25;margin-bottom:8px}.pasos p{color:var(--gris)}
+
+/* precios */
+.precios{padding:clamp(80px,10vw,130px) 0}
+.tabla{margin-top:44px;background:rgba(10,7,12,.78);border-radius:28px;padding:8px clamp(20px,3.4vw,46px)}
+.fila{display:grid;grid-template-columns:.9fr 1.5fr auto;gap:10px 40px;padding:32px 0;align-items:center}.fila+.fila{border-top:1px solid #4B3C5C}
+.fila p{color:#EFE8F7;max-width:50ch}.fila h3{font-size:clamp(1.2rem,1.9vw,1.6rem)}.fila .valor{font:600 clamp(1.4rem,2.3vw,1.95rem)/1 Unbounded;letter-spacing:-.04em;color:var(--oro);text-align:right}
+.valor small{display:block;font:500 .98rem Figtree;letter-spacing:0;color:#EFE8F7;margin-top:9px}
+.incluye{margin-top:24px;max-width:64ch;color:#EFE8F7}
+
+.cierre{background:rgba(168,18,49,.9);padding:clamp(80px,10vw,130px) 0}
+.cierre .ancho{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(32px,6vw,90px);align-items:end}
+.cierre p{font-size:1.13rem;max-width:44ch}.cierre .boton{margin-top:26px}
+footer{background:var(--negro);color:var(--lila);padding:30px 0}footer .ancho{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between}
+
+/* servicios */
+.servicios{padding:clamp(70px,9vw,120px) 0 clamp(30px,4vw,50px)}
+.estrella{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:44px;padding:clamp(24px,3vw,38px) clamp(22px,3.4vw,46px);border-radius:28px;background:var(--oro);color:#1B1206;text-decoration:none}
+.estrella strong{display:block;font:600 clamp(1.35rem,2.6vw,2.1rem)/1.15 Unbounded;letter-spacing:-.035em;margin-bottom:8px}.estrella span span{max-width:60ch;display:block}
+.ver{flex:none;background:#1B1206;color:#fff;font-weight:700;border-radius:999px;padding:14px 24px;transition:background .3s}.estrella:hover .ver{background:var(--rojo)}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:start}
+.grupos>div{background:rgba(10,7,12,.78);border-radius:28px;padding:clamp(24px,3vw,38px) clamp(20px,3vw,40px)}.grupos h3{font-size:clamp(1.2rem,1.9vw,1.55rem);margin-bottom:14px}
+details{border-top:1px solid #4B3C5C;interpolate-size:allow-keywords}
+summary{list-style:none;cursor:pointer;padding:17px 44px 17px 0;font-weight:600;font-size:1.12rem;position:relative}summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:6px;top:50%;width:16px;height:2px;background:var(--oro);transition:rotate .35s var(--curva)}summary::after{rotate:90deg}details[open] summary::after{rotate:0deg}
+summary:hover{color:#FFDE94}
+details::details-content{height:0;overflow:clip;transition:height .45s var(--curva),content-visibility .45s allow-discrete}details[open]::details-content{height:auto}
+.det{padding:0 0 20px}.det p{color:#EFE8F7;max-width:50ch}.det ul{padding-left:1.1em;margin:10px 0 6px;color:#EFE8F7}.det li::marker{color:var(--oro)}
+.l4{background:#fff;color:#1A1220}.l4 dt{color:#A81231}.lam.l4 p{color:#1A1220}
+.hoja{width:clamp(190px,19vw,250px);background:#fff;border:1px solid #D9D0E5;border-radius:10px;padding:20px 18px;box-shadow:0 24px 44px -18px rgba(40,10,80,.4);rotate:3deg;font-size:.82rem;margin-left:-44px;translate:0 50px;z-index:2}
+.hoja b{display:block;font-size:1.15em}.hoja small{color:var(--gris)}.hoja table{width:100%;border-collapse:collapse;margin:14px 0}.hoja td,.hoja th{padding:7px 0;border-top:1px solid #E6DDF1;text-align:left}.hoja td+td,.hoja th+th{text-align:right}
+.hoja svg{width:80%;fill:none;stroke:#4A1A8C;stroke-width:2.4;stroke-linecap:round;border-bottom:1px solid #A99DBA;display:block}
+/* perfil */
+.perfil{padding:clamp(20px,4vw,50px) 0 clamp(80px,10vw,130px)}
+.perfil .ancho{background:var(--morado);border-radius:32px;padding:clamp(28px,4.4vw,64px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,72px)}
+.perfil h2{font-size:clamp(1.6rem,3vw,2.5rem)}.pf>p{margin-top:18px;max-width:48ch}
+.hab{margin-top:28px;display:grid;gap:14px}.hab b{display:block;color:#FFDE94}
+.linea{list-style:none;padding:0;border-left:3px solid #8A5CC9}.linea li{padding:0 0 26px 26px;position:relative}.linea li:last-child{padding-bottom:0}
+.linea li::before{content:"";position:absolute;left:-9px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--oro)}
+.linea time{display:block;color:var(--lila)}.linea b{display:block;font-size:1.14rem}.linea span{color:#F1E8FB}
+@media(max-width:1020px){.grupos,.perfil .ancho{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.estrella{flex-direction:column;align-items:flex-start}.perfil .ancho{border-radius:24px}.hoja{width:44vw;margin-left:-26px;padding:14px 12px;font-size:.7rem}}
+
+@media(max-width:1020px){
+ .portada .ancho,.cierre .ancho,.lam,.l3{grid-template-columns:minmax(0,1fr)}
+ .duo{width:min(520px,100%);margin-inline:auto}
+ .escena{grid-template-columns:auto auto;justify-content:center}.guia{grid-column:1/-1;grid-template-columns:1fr 1fr}
+ .lam{position:relative;top:0}.pasos{grid-template-columns:1fr;gap:0}
+ .pasos li{padding:0 0 38px 82px;position:relative}.pasos li::before{position:absolute;left:0;top:0}.pasos h3{padding-top:12px}
+ .pasos::before,.pasos::after{left:25px;right:auto;top:20px;bottom:90px;width:4px;height:auto}
+ .pasos::after{transform-origin:50% 0;transform:scaleY(var(--av,0));background:linear-gradient(var(--morado),var(--rojo))}
+}
+@media(max-width:720px){
+ nav{display:none}header .boton{margin-left:auto}.logo{height:36px}header .ancho{height:66px}
+ .velo{background:rgba(10,7,12,.5)}
+ .duo{height:500px}.duo .a{--w:min(212px,54vw)}.duo .b{--w:min(190px,48vw)}
+ .escena{display:block}.guia{grid-template-columns:1fr 1fr;gap:4px;margin-bottom:26px}.guia span{display:none}.guia b{font-size:1rem;line-height:1.3}.guia button{padding:12px 8px 12px 16px}
+ .colf .fono{margin-inline:auto;--w:min(300px,82vw)}.colf.quieta{display:none}
+ .lam{border-radius:24px;padding:28px 20px}.par{gap:10px;padding:14px 0 30px}.par .fono{--w:min(200px,40vw)}
+ .tvcel{flex-direction:column}.tv{width:100%;margin:0;border-width:7px;font-size:.74rem}.tv header{padding-right:1.2em}.tv th:last-child,.tv td:last-child{padding-right:.8em}.tv td,.tv th{padding-inline:.45em}
+ .tvcel .fono{--w:250px;translate:0;margin-top:22px}
+ .fila{grid-template-columns:1fr;padding:26px 0}.fila .valor{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.notif{display:none}}
+</style>
+</head>
+<body>
+<canvas id="fondo" aria-hidden="true"></canvas><div class="velo"></div>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header id="cab"><div class="ancho">
+ <a href="#inicio" aria-label="Laora Tech, inicio"><svg class="logo" viewBox="60 95 1602 440" role="img" aria-label="Laora Tech"><g transform="translate(20 14) scale(.598)"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="662" y1="622" x2="765" y2="572"><stop offset="0" stop-color="#E8B84B"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><path d="M660.5 662.0 L667.6 661.8 675.1 661.5 682.4 660.9 689.6 660.2 696.7 659.3 703.6 658.2 710.4 656.9 717.0 655.4 723.6 653.6 730.0 651.7 736.2 649.6 742.3 647.2 748.3 644.6 754.1 641.8 759.7 638.7 765.2 635.4 770.5 631.9 775.6 628.1 780.5 624.2 785.2 620.0 789.7 615.5 793.9 610.9 797.9 606.1 801.6 601.2 805.1 596.0 808.3 590.7 811.3 585.3 814.0 579.7 816.5 574.1 818.8 568.3 820.8 562.4 822.5 556.4 824.1 550.4 825.4 544.3 826.5 538.1 827.5 531.8 828.2 525.5 828.7 519.0 829.1 512.6 829.3 505.1 829.0 498.4 828.7 492.7 828.3 486.7 827.7 480.7 827.1 474.7 826.3 468.8 825.4 462.8 824.4 456.9 823.3 451.0 822.1 445.1 820.8 439.2 819.3 433.4 817.8 427.6 816.1 421.8 814.3 416.1 812.5 410.3 810.5 404.7 808.4 399.0 806.2 393.4 803.9 387.9 801.5 382.4 799.0 376.9 796.3 371.5 793.6 366.2 790.8 360.8 787.9 355.6 784.9 350.4 781.7 345.3 778.5 340.2 775.2 335.2 771.8 330.2 768.3 325.3 764.7 320.5 761.0 315.8 757.3 311.1 753.4 306.5 749.5 301.9 745.4 297.5 741.3 293.1 737.1 288.8 732.8 284.6 728.5 280.4 724.0 276.4 719.5 272.4 715.0 268.5 710.3 264.7 705.6 261.0 700.8 257.4 695.9 253.9 691.0 250.5 686.0 247.1 680.9 243.9 675.8 240.7 670.6 237.7 665.4 234.7 660.1 231.9 654.8 229.1 649.4 226.5 643.9 224.0 638.4 221.5 632.9 219.2 627.3 217.0 621.7 214.8 616.1 212.8 610.4 210.9 604.6 209.1 598.9 207.4 593.1 205.8 587.3 204.4 581.4 203.0 575.6 201.8 569.7 200.6 563.7 199.6 557.8 198.7 551.9 197.9 545.9 197.2 539.9 196.6 533.9 196.2 528.0 195.8 522.0 195.6 516.0 195.5 510.0 195.5 504.0 195.6 498.0 195.8 492.0 196.1 486.0 196.6 480.0 197.1 474.1 197.8 468.1 198.6 462.2 199.5 456.3 200.5 450.4 201.6 444.5 202.9 438.7 204.2 432.9 205.7 427.1 207.3 421.3 208.9 415.6 210.7 409.9 212.6 404.3 214.6 398.6 216.7 393.1 219.0 387.5 221.3 382.1 223.7 376.6 226.2 371.2 228.9 365.9 231.6 360.6 234.4 355.4 237.4 350.2 240.4 345.1 243.5 340.1 246.8 335.1 250.1 330.2 253.5 325.3 257.0 320.5 260.6 315.8 264.3 311.2 268.1 306.6 271.9 302.1 275.9 297.7 279.9 293.3 284.0 289.0 288.2 284.8 292.5 280.7 296.9 276.7 301.3 272.8 305.8 268.9 310.4 265.2 315.0 261.5 319.8 257.9 324.6 254.4 329.4 251.0 334.4 247.7 339.3 244.5 344.4 241.4 349.5 238.4 354.7 235.5 359.9 232.7 365.2 230.0 370.5 227.3 375.9 224.8 381.3 222.4 386.8 220.1 392.3 217.9 397.9 215.8 403.5 213.9 409.1 212.0 414.8 210.2 420.5 208.6 426.2 207.0 432.0 205.6 437.8 204.3 443.6 203.0 449.5 201.9 455.4 200.9 461.3 200.1 467.2 199.3 473.1 198.6 479.0 198.1 485.0 197.7 490.9 197.4 496.9 197.2 502.9 197.1 508.8 197.1 514.8 197.2 520.8 197.5 526.7 197.8 532.7 198.3 538.6 198.9 544.6 199.6 550.5 200.4 556.4 201.4 562.3 202.4 568.2 203.5 574.0 204.8 579.9 206.2 585.7 207.7 591.4 209.2 597.2 210.9 602.9 212.8 608.6 214.7 614.2 216.7 619.8 218.8 625.4 221.1 630.9 223.4 636.4 225.8 641.8 228.4 647.2 231.0 652.6 233.8 657.8 236.6 663.1 239.6 668.2 242.6 673.4 245.7 678.4 249.0 683.4 252.3 688.3 255.7 693.2 259.2 698.0 262.8 702.7 266.5 707.4 270.3 712.0 274.2 716.5 278.1 721.0 282.2 725.3 286.3 729.6 290.5 733.8 294.8 737.9 299.1 742.0 303.5 745.9 308.0 749.8 312.6 753.6 317.3 757.3 322.0 760.9 326.8 764.4 331.6 767.9 336.5 771.2 341.5 774.4 346.5 777.6 351.6 780.6 356.8 783.5 362.0 786.4 367.2 789.1 372.5 791.8 377.9 794.3 383.3 796.7 388.7 799.1 394.2 801.3 399.7 803.4 405.3 805.4 410.9 807.3 416.6 809.1 422.2 810.8 427.9 812.3 433.7 813.8 439.4 815.1 445.2 816.4 451.0 817.5 456.8 818.4 462.7 819.3 468.4 819.9 A15 15 0 0 0 473.2 790.3 L467.9 789.2 462.7 788.0 457.5 786.8 452.4 785.4 447.2 784.0 442.2 782.5 437.1 781.0 432.1 779.3 427.1 777.5 422.2 775.7 417.2 773.7 412.4 771.7 407.6 769.6 402.8 767.3 398.0 765.0 393.4 762.7 388.7 760.2 384.1 757.6 379.6 755.0 375.1 752.3 370.7 749.5 366.3 746.6 362.0 743.6 357.7 740.6 353.5 737.5 349.4 734.3 345.3 731.0 341.3 727.7 337.4 724.3 333.5 720.8 329.7 717.2 326.0 713.6 322.3 709.9 318.7 706.2 315.2 702.4 311.8 698.5 308.4 694.5 305.1 690.5 301.9 686.5 298.8 682.3 295.7 678.2 292.7 673.9 289.9 669.6 287.1 665.3 284.3 660.9 281.7 656.5 279.1 652.0 276.7 647.5 274.3 642.9 272.0 638.3 269.8 633.7 267.7 629.0 265.7 624.3 263.8 619.5 261.9 614.7 260.2 609.9 258.5 605.1 257.0 600.2 255.5 595.3 254.1 590.4 252.8 585.4 251.7 580.5 250.6 575.5 249.6 570.5 248.7 565.5 247.9 560.4 247.2 555.4 246.5 550.4 246.0 545.3 245.6 540.2 245.3 535.2 245.1 530.1 244.9 525.0 244.9 520.0 244.9 514.9 245.1 509.9 245.3 504.8 245.7 499.8 246.1 494.7 246.7 489.7 247.3 484.7 248.0 479.7 248.8 474.7 249.7 469.8 250.7 464.8 251.8 459.9 253.0 455.1 254.3 450.2 255.7 445.4 257.1 440.6 258.7 435.8 260.3 431.1 262.1 426.4 263.9 421.7 265.8 417.1 267.8 412.5 269.8 407.9 272.0 403.4 274.2 399.0 276.6 394.5 279.0 390.2 281.4 385.9 284.0 381.6 286.7 377.4 289.4 373.2 292.2 369.1 295.0 365.0 298.0 361.0 301.0 357.1 304.1 353.2 307.3 349.4 310.5 345.7 313.8 342.0 317.2 338.4 320.6 334.8 324.1 331.3 327.7 327.9 331.3 324.5 335.0 321.3 338.8 318.1 342.6 314.9 346.4 311.9 350.3 308.9 354.3 306.0 358.3 303.2 362.4 300.4 366.5 297.7 370.7 295.1 374.9 292.6 379.2 290.2 383.5 287.9 387.8 285.6 392.2 283.4 396.6 281.3 401.0 279.3 405.5 277.4 410.1 275.5 414.6 273.8 419.2 272.1 423.8 270.6 428.5 269.1 433.1 267.7 437.8 266.4 442.5 265.1 447.2 264.0 452.0 263.0 456.7 262.0 461.5 261.2 466.3 260.4 471.1 259.7 475.9 259.1 480.7 258.7 485.5 258.3 490.4 257.9 495.2 257.7 500.0 257.6 504.8 257.6 509.7 257.6 514.5 257.8 519.3 258.0 524.1 258.3 528.9 258.8 533.7 259.3 538.4 259.9 543.2 260.6 547.9 261.3 552.7 262.2 557.4 263.2 562.0 264.2 566.7 265.4 571.3 266.6 575.9 267.9 580.5 269.3 585.0 270.8 589.6 272.3 594.0 274.0 598.5 275.7 602.9 277.5 607.3 279.4 611.6 281.4 615.9 283.5 620.1 285.6 624.3 287.8 628.5 290.1 632.6 292.5 636.7 294.9 640.7 297.5 644.7 300.1 648.6 302.7 652.4 305.5 656.2 308.3 660.0 311.2 663.7 314.1 667.3 317.1 670.9 320.2 674.4 323.4 677.8 326.6 681.2 329.9 684.5 333.2 687.8 336.6 691.0 340.1 694.1 343.6 697.2 347.2 700.1 350.8 703.1 354.5 705.9 358.2 708.7 362.0 711.4 365.8 714.0 369.7 716.5 373.7 719.0 377.6 721.4 381.7 723.7 385.7 725.9 389.8 728.1 394.0 730.1 398.1 732.1 402.4 734.0 406.6 735.9 410.9 737.6 415.2 739.3 419.5 740.9 423.9 742.3 428.3 743.8 432.7 745.1 437.2 746.3 441.7 747.5 446.2 748.6 450.7 749.5 455.2 750.4 459.7 751.2 464.3 752.0 468.8 752.6 473.4 753.2 478.0 753.6 482.6 754.0 487.2 754.3 491.8 754.5 496.4 754.6 501.3 754.7 504.9 754.5 508.6 754.1 513.0 753.6 517.2 753.0 521.2 752.4 525.1 751.6 528.7 750.7 532.2 749.8 535.5 748.7 538.6 747.6 541.6 746.4 544.3 745.2 547.0 743.9 549.4 742.5 551.8 741.1 553.9 739.6 556.0 738.0 558.0 736.4 559.8 734.6 561.6 732.8 563.3 730.9 564.9 728.8 566.5 726.6 568.0 724.3 569.4 721.8 570.8 719.2 572.1 716.4 573.4 713.3 574.6 710.1 575.7 706.7 576.8 703.0 577.8 699.2 578.7 695.1 579.5 690.7 580.2 686.2 580.8 681.4 581.3 676.4 581.7 671.2 581.9 665.7 582.0 659.5 582.0Z" fill="#FFFFFF"/><path d="M396.0 372 a40.0 40.0 0 0 1 80 0 V566.0 a16 16 0 0 0 16 16 H661 V662.0 H452.0 a56 56 0 0 1 -56 -56 Z" fill="#E8B84B"/><path d="M660.5 662.0 L667.6 661.8 675.1 661.5 682.4 660.9 689.6 660.2 696.7 659.3 703.6 658.2 710.4 656.9 717.0 655.4 723.6 653.6 730.0 651.7 736.2 649.6 742.3 647.2 748.3 644.6 754.1 641.8 759.7 638.7 765.2 635.4 770.5 631.9 775.6 628.1 780.5 624.2 785.2 620.0 789.7 615.5 793.9 610.9 797.9 606.1 801.6 601.2 805.1 596.0 808.3 590.7 811.3 585.3 814.0 579.7 816.5 574.1 818.8 568.3 820.8 562.4 822.5 556.4 824.1 550.4 825.4 544.3 826.5 538.1 827.5 531.8 828.2 525.5 828.7 519.0 829.1 512.6 829.3 505.1 829.0 498.4 828.7 492.7 828.3 486.7 827.7 480.7 827.1 474.7 826.3 468.8 825.4 462.8 824.4 456.9 823.3 451.0 822.1 445.1 820.8 439.2 819.3 433.4 817.8 427.6 816.1 421.8 814.3 416.1 812.5 410.3 810.5 404.7 808.4 399.0 806.2 393.4 803.9 387.9 801.5 382.4 799.0 376.9 796.3 371.5 793.6 366.2 790.8 360.8 787.9 355.6 784.9 350.4 781.7 345.3 778.5 340.2 775.2 335.2 771.8 330.2 768.3 325.3 764.7 320.5 761.0 315.8 757.3 311.1 753.4 306.5 749.5 301.9 745.4 297.5 741.3 293.1 737.1 288.8 732.8 284.6 728.5 280.4 724.0 276.4 719.5 272.4 715.0 268.5 710.3 264.7 705.6 261.0 700.8 257.4 695.9 253.9 691.0 250.5 686.0 247.1 680.9 243.9 675.8 240.7 670.6 237.7 665.4 234.7 660.1 231.9 654.8 229.1 649.4 226.5 643.9 224.0 638.4 221.5 632.9 219.2 627.3 217.0 621.7 214.8 616.1 212.8 610.4 210.9 604.6 209.1 598.9 207.4 593.1 205.8 587.3 204.4 581.4 203.0 575.6 201.8 569.7 200.6 563.7 199.6 557.8 198.7 551.9 197.9 545.9 197.2 539.9 196.6 533.9 196.2 528.0 195.8 522.0 195.6 516.0 195.5 510.0 195.5 504.0 195.6 498.0 195.8 492.0 196.1 486.0 196.6 480.0 197.1 474.1 197.8 468.1 198.6 462.2 199.5 456.3 200.5 450.4 201.6 444.5 202.9 438.7 204.2 432.9 205.7 427.1 207.3 421.3 208.9 415.6 210.7 409.9 212.6 404.3 214.6 398.6 216.7 393.1 219.0 387.5 221.3 382.1 223.7 376.6 226.2 371.2 228.9 365.9 231.6 360.6 234.4 355.4 237.4 350.2 240.4 345.1 243.5 340.1 246.8 335.1 250.1 330.2 253.5 325.3 257.0 320.5 260.6 315.8 264.3 311.2 268.1 306.6 271.9 302.1 275.9 297.7 279.9 293.3 284.0 289.0 288.2 284.8 292.5 280.7 296.9 276.7 301.3 272.8 305.8 268.9 310.4 265.2 315.0 261.5 319.8 257.9 324.6 254.4 329.4 251.0 334.4 247.7 339.3 244.5 344.4 241.4 349.5 238.4 354.7 235.5 359.9 232.7 365.2 230.0 370.5 227.3 375.9 224.8 381.3 222.4 386.8 220.1 392.3 217.9 397.9 215.8 403.5 213.9 409.1 212.0 414.8 210.2 420.5 208.6 426.2 207.0 432.0 205.6 437.8 204.3 443.6 203.0 449.5 201.9 455.4 200.9 461.3 200.1 467.2 199.3 473.1 198.6 479.0 198.1 485.0 197.7 490.9 197.4 496.9 197.2 502.9 197.1 508.8 197.1 514.8 197.2 520.8 197.5 526.7 197.8 532.7 198.3 538.6 198.9 544.6 199.6 550.5 200.4 556.4 201.4 562.3 202.4 568.2 203.5 574.0 204.8 579.9 206.2 585.7 207.7 591.4 209.2 597.2 210.9 602.9 212.8 608.6 214.7 614.2 216.7 619.8 218.8 625.4 221.1 630.9 223.4 636.4 225.8 641.8 228.4 647.2 231.0 652.6 233.8 657.8 236.6 663.1 239.6 668.2 242.6 673.4 245.7 678.4 249.0 683.4 252.3 688.3 255.7 693.2 259.2 698.0 262.8 702.7 266.5 707.4 270.3 712.0 274.2 716.5 278.1 721.0 282.2 725.3 286.3 729.6 290.5 733.8 294.8 737.9 299.1 742.0 303.5 745.9 308.0 749.8 312.6 753.6 317.3 757.3 322.0 760.9 326.8 764.4 331.6 767.9 336.5 771.2 341.5 774.4 346.5 777.6 351.6 780.6 356.8 783.5 362.0 786.4 367.2 789.1 372.5 791.8 377.9 794.3 383.3 796.7 388.7 799.1 394.2 801.3 399.7 803.4 405.3 805.4 410.9 807.3 416.6 809.1 422.2 810.8 427.9 812.3 433.7 813.8 439.4 815.1 445.2 816.4 451.0 817.5 456.8 818.4 462.7 819.3 468.4 819.9 A15 15 0 0 0 473.2 790.3 L467.9 789.2 462.7 788.0 457.5 786.8 452.4 785.4 447.2 784.0 442.2 782.5 437.1 781.0 432.1 779.3 427.1 777.5 422.2 775.7 417.2 773.7 412.4 771.7 407.6 769.6 402.8 767.3 398.0 765.0 393.4 762.7 388.7 760.2 384.1 757.6 379.6 755.0 375.1 752.3 370.7 749.5 366.3 746.6 362.0 743.6 357.7 740.6 353.5 737.5 349.4 734.3 345.3 731.0 341.3 727.7 337.4 724.3 333.5 720.8 329.7 717.2 326.0 713.6 322.3 709.9 318.7 706.2 315.2 702.4 311.8 698.5 308.4 694.5 305.1 690.5 301.9 686.5 298.8 682.3 295.7 678.2 292.7 673.9 289.9 669.6 287.1 665.3 284.3 660.9 281.7 656.5 279.1 652.0 276.7 647.5 274.3 642.9 272.0 638.3 269.8 633.7 267.7 629.0 265.7 624.3 263.8 619.5 261.9 614.7 260.2 609.9 258.5 605.1 257.0 600.2 255.5 595.3 254.1 590.4 252.8 585.4 251.7 580.5 250.6 575.5 249.6 570.5 248.7 565.5 247.9 560.4 247.2 555.4 246.5 550.4 246.0 545.3 245.6 540.2 245.3 535.2 245.1 530.1 244.9 525.0 244.9 520.0 244.9 514.9 245.1 509.9 245.3 504.8 245.7 499.8 246.1 494.7 246.7 489.7 247.3 484.7 248.0 479.7 248.8 474.7 249.7 469.8 250.7 464.8 251.8 459.9 253.0 455.1 254.3 450.2 255.7 445.4 257.1 440.6 258.7 435.8 260.3 431.1 262.1 426.4 263.9 421.7 265.8 417.1 267.8 412.5 269.8 407.9 272.0 403.4 274.2 399.0 276.6 394.5 279.0 390.2 281.4 385.9 284.0 381.6 286.7 377.4 289.4 373.2 292.2 369.1 295.0 365.0 298.0 361.0 301.0 357.1 304.1 353.2 307.3 349.4 310.5 345.7 313.8 342.0 317.2 338.4 320.6 334.8 324.1 331.3 327.7 327.9 331.3 324.5 335.0 321.3 338.8 318.1 342.6 314.9 346.4 311.9 350.3 308.9 354.3 306.0 358.3 303.2 362.4 300.4 366.5 297.7 370.7 295.1 374.9 292.6 379.2 290.2 383.5 287.9 387.8 285.6 392.2 283.4 396.6 281.3 401.0 279.3 405.5 277.4 410.1 275.5 414.6 273.8 419.2 272.1 423.8 270.6 428.5 269.1 433.1 267.7 437.8 266.4 442.5 265.1 447.2 264.0 452.0 263.0 456.7 262.0 461.5 261.2 466.3 260.4 471.1 259.7 475.9 259.1 480.7 258.7 485.5 258.3 490.4 257.9 495.2 257.7 500.0 257.6 504.8 257.6 509.7 257.6 514.5 257.8 519.3 258.0 524.1 258.3 528.9 258.8 533.7 259.3 538.4 259.9 543.2 260.6 547.9 261.3 552.7 262.2 557.4 263.2 562.0 264.2 566.7 265.4 571.3 266.6 575.9 267.9 580.5 269.3 585.0 270.8 589.6 272.3 594.0 274.0 598.5 275.7 602.9 277.5 607.3 279.4 611.6 281.4 615.9 283.5 620.1 285.6 624.3 287.8 628.5 290.1 632.6 292.5 636.7 294.9 640.7 297.5 644.7 300.1 648.6 302.7 652.4 305.5 656.2 308.3 660.0 311.2 663.7 314.1 667.3 317.1 670.9 320.2 674.4 323.4 677.8 326.6 681.2 329.9 684.5 333.2 687.8 336.6 691.0 340.1 694.1 343.6 697.2 347.2 700.1 350.8 703.1 354.5 705.9 358.2 708.7 362.0 711.4 365.8 714.0 369.7 716.5 373.7 719.0 377.6 721.4 381.7 723.7 385.7 725.9 389.8 728.1 394.0 730.1 398.1 732.1 402.4 734.0 406.6 735.9 410.9 737.6 415.2 739.3 419.5 740.9 423.9 742.3 428.3 743.8 432.7 745.1 437.2 746.3 441.7 747.5 446.2 748.6 450.7 749.5 455.2 750.4 459.7 751.2 464.3 752.0 468.8 752.6 473.4 753.2 478.0 753.6 482.6 754.0 487.2 754.3 491.8 754.5 496.4 754.6 501.3 754.7 504.9 754.5 508.6 754.1 513.0 753.6 517.2 753.0 521.2 752.4 525.1 751.6 528.7 750.7 532.2 749.8 535.5 748.7 538.6 747.6 541.6 746.4 544.3 745.2 547.0 743.9 549.4 742.5 551.8 741.1 553.9 739.6 556.0 738.0 558.0 736.4 559.8 734.6 561.6 732.8 563.3 730.9 564.9 728.8 566.5 726.6 568.0 724.3 569.4 721.8 570.8 719.2 572.1 716.4 573.4 713.3 574.6 710.1 575.7 706.7 576.8 703.0 577.8 699.2 578.7 695.1 579.5 690.7 580.2 686.2 580.8 681.4 581.3 676.4 581.7 671.2 581.9 665.7 582.0 659.5 582.0Z" fill="url(#g)" clip-path="url(#gc)"/><clipPath id="gc"><path d="M640 520H850V680H640Z"/></clipPath><circle cx="640" cy="752" r="44" fill="#E0203F"/></g><path d="M600.5 236.5H633.2V372.0H600.5ZM740.4 372.0 736.0 335.6 740.8 321.9 736.0 308.3 740.4 271.7H774.3L768.2 321.8L774.3 372.0ZM748.5 321.9Q745.9 337.8 738.5 349.7Q731.1 361.6 719.8 368.2Q708.5 374.8 694.4 374.8Q679.7 374.8 668.5 368.1Q657.3 361.5 651.0 349.6Q644.7 337.6 644.7 321.9Q644.7 306.0 651.0 294.1Q657.3 282.2 668.5 275.5Q679.7 268.9 694.4 268.9Q708.5 268.9 719.8 275.4Q731.1 282.0 738.6 293.9Q746.0 305.7 748.5 321.9ZM677.7 321.9Q677.7 330.0 681.1 336.2Q684.4 342.5 690.3 346.0Q696.2 349.6 703.9 349.6Q711.7 349.6 718.6 346.0Q725.6 342.5 730.9 336.2Q736.1 330.0 738.9 321.9Q736.1 313.7 730.9 307.5Q725.6 301.2 718.6 297.6Q711.7 294.1 703.9 294.1Q696.2 294.1 690.3 297.6Q684.4 301.2 681.1 307.5Q677.7 313.7 677.7 321.9ZM846.3 374.8Q827.4 374.8 813.1 368.1Q798.8 361.5 790.8 349.5Q782.9 337.6 782.9 321.9Q782.9 306.0 790.8 294.1Q798.8 282.2 813.1 275.5Q827.4 268.9 846.4 268.9Q865.3 268.9 879.6 275.5Q893.9 282.2 901.9 294.1Q909.8 306.0 909.8 321.9Q909.8 337.6 901.9 349.6Q893.9 361.5 879.6 368.1Q865.3 374.8 846.3 374.8ZM846.4 350.3Q855.9 350.3 862.7 346.8Q869.5 343.4 873.1 337.0Q876.8 330.7 876.8 321.9Q876.8 313.0 873.1 306.6Q869.5 300.3 862.7 296.8Q855.9 293.4 846.4 293.4Q837.0 293.4 830.1 296.8Q823.2 300.3 819.6 306.6Q815.9 313.0 815.9 321.8Q815.9 330.7 819.6 337.0Q823.2 343.4 830.1 346.8Q837.0 350.3 846.4 350.3ZM916.2 271.7H949.4L955.3 307.7V372.0H922.6V305.0ZM1003.2 270.3V298.4Q998.4 297.3 993.8 296.9Q989.1 296.4 985.2 296.4Q976.9 296.4 970.1 299.8Q963.3 303.1 959.3 310.5Q955.3 317.9 955.3 329.7L948.9 321.7Q950.1 311.0 952.9 301.4Q955.7 291.9 960.6 284.6Q965.5 277.3 972.9 273.1Q980.2 268.9 990.5 268.9Q993.6 268.9 996.9 269.3Q1000.2 269.6 1003.2 270.3ZM1102.6 372.0 1098.2 335.6 1103.0 321.9 1098.2 308.3 1102.6 271.7H1136.5L1130.4 321.8L1136.5 372.0ZM1110.7 321.9Q1108.0 337.8 1100.6 349.7Q1093.3 361.6 1082.0 368.2Q1070.7 374.8 1056.6 374.8Q1041.9 374.8 1030.7 368.1Q1019.4 361.5 1013.1 349.6Q1006.8 337.6 1006.8 321.9Q1006.8 306.0 1013.1 294.1Q1019.4 282.2 1030.7 275.5Q1041.9 268.9 1056.6 268.9Q1070.7 268.9 1082.0 275.4Q1093.3 282.0 1100.7 293.9Q1108.2 305.7 1110.7 321.9ZM1039.9 321.9Q1039.9 330.0 1043.2 336.2Q1046.6 342.5 1052.5 346.0Q1058.4 349.6 1066.1 349.6Q1073.9 349.6 1080.8 346.0Q1087.7 342.5 1093.0 336.2Q1098.3 330.0 1101.1 321.9Q1098.3 313.7 1093.0 307.5Q1087.7 301.2 1080.8 297.6Q1073.9 294.1 1066.1 294.1Q1058.4 294.1 1052.5 297.6Q1046.6 301.2 1043.2 307.5Q1039.9 313.7 1039.9 321.9Z" fill="#FFFFFF"/><path d="M1180.2 286.0V278.2L1201.9 274.1L1208.4 247.3H1218.1V272.9H1266.4V286.0H1218.1V336.3Q1218.1 349.6 1224.0 355.0Q1229.9 360.4 1242.3 360.4Q1250.3 360.4 1256.4 358.4Q1262.5 356.5 1268.3 352.8V367.2Q1264.0 369.7 1255.8 372.0Q1247.7 374.3 1239.0 374.3Q1225.5 374.3 1217.3 369.7Q1209.2 365.0 1205.6 357.0Q1201.9 348.9 1201.9 338.8V286.0ZM1335.0 374.3Q1318.0 374.3 1304.8 367.7Q1291.7 361.2 1284.2 349.5Q1276.8 337.8 1276.8 322.4Q1276.8 307.0 1283.8 295.4Q1290.9 283.7 1303.3 277.2Q1315.8 270.6 1332.0 270.6Q1348.1 270.6 1360.0 277.7Q1371.9 284.8 1378.5 297.5Q1385.1 310.2 1385.1 327.2H1289.0V314.3H1378.2L1368.7 320.2Q1368.2 309.1 1363.5 301.0Q1358.8 292.9 1350.7 288.5Q1342.6 284.1 1331.8 284.1Q1320.2 284.1 1311.5 288.8Q1302.9 293.4 1298.1 301.8Q1293.3 310.2 1293.3 321.7Q1293.3 333.6 1298.7 342.4Q1304.2 351.2 1314.0 356.0Q1323.9 360.8 1337.2 360.8Q1349.5 360.8 1361.2 356.7Q1372.9 352.6 1382.2 345.6V358.4Q1373.1 365.8 1360.3 370.0Q1347.6 374.3 1335.0 374.3ZM1507.4 334.3Q1505.5 346.1 1497.8 355.1Q1490.2 364.2 1478.4 369.2Q1466.7 374.3 1452.3 374.3Q1435.8 374.3 1423.2 367.7Q1410.5 361.2 1403.4 349.5Q1396.3 337.8 1396.3 322.5Q1396.3 307.1 1403.4 295.4Q1410.5 283.7 1423.2 277.2Q1435.8 270.6 1452.3 270.6Q1466.7 270.6 1478.4 275.7Q1490.2 280.7 1497.8 289.7Q1505.5 298.7 1507.4 310.7H1490.8Q1488.1 298.3 1477.6 291.2Q1467.1 284.1 1452.3 284.1Q1440.4 284.1 1431.5 288.8Q1422.6 293.5 1417.7 302.1Q1412.8 310.7 1412.8 322.5Q1412.8 334.2 1417.7 342.8Q1422.6 351.4 1431.5 356.1Q1440.4 360.8 1452.3 360.8Q1467.3 360.8 1477.8 353.6Q1488.2 346.4 1490.8 334.3ZM1523.6 236.5H1539.8V372.0H1523.6ZM1580.7 270.6Q1594.6 270.6 1604.3 276.2Q1614.0 281.7 1619.1 292.2Q1624.2 302.7 1624.2 317.5V372.0H1608.0V320.3Q1608.0 302.6 1599.9 293.5Q1591.7 284.4 1576.0 284.4Q1565.1 284.4 1557.0 289.3Q1548.8 294.2 1544.3 303.0Q1539.8 311.7 1539.8 323.3L1533.3 318.8Q1534.5 303.9 1540.9 293.2Q1547.2 282.4 1557.5 276.5Q1567.8 270.6 1580.7 270.6Z" fill="#D9C8F2"/></svg></a>
+ <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#funciona">Agendas</a><a href="#trabajos">Trabajos</a><a href="#precios">Precios</a><a href="#perfil">Sobre mí</a></nav>
+ <a class="boton" data-wa="Hola, vi tu página y quiero información.">Escríbeme</a>
+</div></header>
+
+<main id="contenido">
+<section class="portada" id="inicio"><div class="ancho">
+ <div>
+  <h1><span class="ln" style="--i:0"><span>Tu negocio</span></span> <span class="ln" style="--i:1"><span>en línea y tus</span></span> <span class="ln" style="--i:2"><span>equipos al día.</span></span></h1>
+  <p class="entrada">Hago agendas de citas, páginas web y sistemas a la medida. También reparo y pongo a punto computadores y consolas. En Bogotá, a domicilio o de forma remota.</p>
+  <div class="acciones"><a class="boton" data-wa="Hola, vi tu página. Quiero contarte lo que necesito.">Cuéntame qué necesitas</a><a class="enlace" href="#funciona">Ver la agenda en acción</a></div>
+ </div>
+ <div class="duo" id="duo" role="img" aria-label="Dos celulares: la agenda de un spa de uñas y la de una barbería, con diseños distintos">
+  <div class="fono a" data-m="brillo1"></div><div class="fono b" data-m="barba1"></div>
+ </div>
+</div></section>
+
+<section class="servicios" id="servicios"><div class="ancho">
+ <h2>Lo que puedo hacer por ti</h2>
+ <a class="estrella" href="#funciona"><span><strong>Agenda de citas en línea</strong><span>Tus clientes reservan solos y tú ves todo en un panel. Es el producto principal de Laora Tech, con tu logo y tus colores.</span></span><span class="ver">Verla en acción</span></a>
+ <div class="grupos"><div><h3 class="g">Para tu negocio</h3><details name="srv"><summary>Páginas web</summary><div class="det"><p>Un sitio para que te encuentren y te escriban directo. Ves un demo antes de decidir.</p><ul><li>Diseño adaptado al celular</li><li>Menú, servicios, ubicación y contacto</li><li>Publicación en internet</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Páginas web.">Preguntar por este servicio</a></div></details><details name="srv"><summary>Recibos y remisiones digitales</summary><div class="det"><p>Una app para crear remisiones con firma y enviarlas en PDF por WhatsApp.</p><ul><li>Inventario con alertas de stock</li><li>Acceso de jefe y de empleado</li><li>Historial con filtros</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Recibos y remisiones digitales.">Preguntar por este servicio</a></div></details><details name="srv"><summary>Tableros de turnos</summary><div class="det"><p>El estado de tu operación en un televisor, un computador o el celular de cada empleado.</p><ul><li>Turnos, tiempos y alertas por color</li><li>Para peluquerías, talleres, cocinas y recepciones</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Tableros de turnos.">Preguntar por este servicio</a></div></details><details name="srv"><summary>Automatización con Google</summary><div class="det"><p>Conecto Sheets, Forms y Gmail para que las tareas repetitivas se hagan solas.</p><ul><li>Formularios que llenan tu base de datos</li><li>Avisos y reportes automáticos</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Automatización con Google.">Preguntar por este servicio</a></div></details><details name="srv"><summary>Informes de ventas e inventario</summary><div class="det"><p>Tus datos en tableros claros para saber qué se vende y qué falta.</p><ul><li>Looker Studio y Power BI</li><li>Excel y Google Sheets organizados</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Informes de ventas e inventario.">Preguntar por este servicio</a></div></details></div><div><h3 class="g">Para tus equipos</h3><details name="srv"><summary>Computador lento</summary><div class="det"><p>Le devuelvo la velocidad a equipos que tardan en prender o se congelan.</p><ul><li>Limpieza de archivos y programas de inicio</li><li>Diagnóstico de disco, memoria y temperatura</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Computador lento.">Preguntar por este servicio</a></div></details><details name="srv"><summary>Windows y Office</summary><div class="det"><p>Instalación limpia o reinstalación, con tu licencia original.</p><ul><li>Windows 10 y 11 con controladores</li><li>Microsoft Office o Microsoft 365</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Windows y Office.">Preguntar por este servicio</a></div></details><details name="srv"><summary>Limpieza de consolas</summary><div class="det"><p>Para PlayStation 5, Xbox y otras que se calientan o hacen ruido.</p><ul><li>Desarme y limpieza de polvo y ventilador</li><li>Prueba de funcionamiento al entregar</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Limpieza de consolas.">Preguntar por este servicio</a></div></details><details name="srv"><summary>Virus, respaldo y formateo</summary><div class="det"><p>Elimino programas maliciosos y protejo tu información antes de cualquier cambio.</p><ul><li>Copia de seguridad de documentos y fotos</li><li>Configuración desde cero</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Virus, respaldo y formateo.">Preguntar por este servicio</a></div></details><details name="srv"><summary>Disco SSD, memoria y mejoras</summary><div class="det"><p>Cambio de piezas para que tu equipo rinda más.</p><ul><li>Paso a disco SSD con tus datos</li><li>Más memoria RAM y cambio de pasta térmica</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Disco SSD, memoria y mejoras.">Preguntar por este servicio</a></div></details><details name="srv"><summary>Redes e impresoras</summary><div class="det"><p>Internet, wifi e impresoras funcionando en casa u oficina.</p><ul><li>Configuración de router y wifi</li><li>Instalación de impresoras y escáneres</li></ul><a class="enlace" data-wa="Hola, me interesa el servicio de Redes e impresoras.">Preguntar por este servicio</a></div></details></div></div>
+</div></section>
+
+<section class="demo" id="funciona"><div class="ancho">
+ <h2>Tus clientes reservan solos. Tú te dedicas a atender.</h2>
+ <p class="intro">Así es la agenda que hice para Mahala, un spa de uñas y pestañas. Mira el recorrido o tócala tú: el celular de la clienta funciona.</p>
+ <div class="escena">
+  <ol class="guia" id="guia">
+   <li><button><b>Escoge el servicio</b><span>Tu clienta abre tu link y ve servicios, tiempos y precios.</span></button></li>
+   <li><button><b>Elige día y hora</b><span>Solo le aparecen los espacios que tienes libres.</span></button></li>
+   <li><button><b>Deja sus datos</b><span>Nombre y WhatsApp. No tiene que descargar nada.</span></button></li>
+   <li><button><b>Te llega al panel</b><span>Entras con tu clave y ves la cita con todos los detalles.</span></button></li>
+  </ol>
+  <div class="colf" id="colA"><p>El celular de tu clienta</p><div class="fono"><div class="pant" id="cli"></div></div></div>
+  <div class="colf quieta" id="colB"><p>Tu panel</p><div class="fono"><div class="pant" id="pan"></div></div></div>
+ </div>
+ <button class="enlace otra" id="otra" style="text-decoration:underline">Repetir el recorrido</button>
+</div></section>
+
+<section class="trabajos" id="trabajos"><div class="ancho">
+ <h2>Cada negocio con su propia cara</h2>
+ <p class="sub">Sistemas para negocios que funcionan distinto.</p>
+ <div class="pila">
+  <article class="lam l1">
+   <div><h3 class="g">Brillo Anni, agenda para manicurista independiente</h3>
+    <dl><div><dt>Lo que necesitaba</dt><dd>Recibir citas a cualquier hora sin responder cada mensaje.</dd></div><div><dt>Lo que hice</dt><dd>Una agenda con su logo, buscador de servicios, combos y horarios que se calculan según lo que dura cada cita.</dd></div><div><dt>Cómo quedó</dt><dd>Instalada y en uso, conectada a su propia hoja de Google.</dd></div></dl></div>
+   <div class="par" role="img" aria-label="Pantallas de la agenda de Brillo Anni: lista de servicios y selección de día y hora"><div class="fono" data-m="brillo1"></div><div class="fono" data-m="brillo2"></div></div>
+  </article>
+  <article class="lam l2">
+   <div><h3 class="g">Agenda para barberías con equipo</h3>
+    <dl><div><dt>Para quién</dt><dd>Barberías con dos o más barberos y promociones por día.</dd></div><div><dt>Lo que hace</dt><dd>El cliente elige a su barbero y ve la promo antes de reservar. Cada barbero entra al panel con su clave y encuentra sus citas.</dd></div><div><dt>El diseño</dt><dd>Negro, dorado y blanco, o los colores de tu local.</dd></div></dl></div>
+   <div class="par" role="img" aria-label="Muestra de agenda para barbería: servicios con promoción y selección de barbero"><div class="fono" data-m="barba1"></div><div class="fono" data-m="barba2"></div></div>
+  </article>
+  <article class="lam l3">
+   <div><h3 class="g">Koketones, turnos en vivo para spa de mascotas</h3>
+    <dl><div><dt>En el televisor</dt><dd>Todo el equipo ve qué mascota sigue, quién la atiende y a qué hora se entrega. Si se demoran, la fila se pone roja.</dd></div><div><dt>¿No tienes televisor?</dt><dd>Funciona en el celular: cada empleado entra con su clave y ve solo sus turnos.</dd></div></dl>
+    <p>Toca el botón del celular y mira cómo cambia el tablero.</p></div>
+   <div class="tvcel"><div class="tv"><header><b>Koketones</b><span id="reloj"></span></header><table><thead><tr><th>Mascota</th><th>Atiende</th><th>Entrega</th><th>Estado</th></tr></thead><tbody id="ktv"></tbody></table></div><div class="fono"><div class="pant" id="kcel"></div></div></div>
+  </article>
+  <article class="lam l4">
+   <div><h3 class="g">Recibos digitales con firma e inventario</h3>
+    <dl><div><dt>Para quién</dt><dd>Negocios con entregas, despachos o ventas a crédito.</dd></div><div><dt>Lo que hace</dt><dd>Crea la remisión desde el celular, el cliente firma ahí mismo y le llega el PDF por WhatsApp. El inventario se descuenta solo.</dd></div><div><dt>Cómo está</dt><dd>Lista para instalar en tu negocio.</dd></div></dl></div>
+   <div class="par rec" role="img" aria-label="Muestra de la app de remisiones y del PDF que recibe el cliente"><div class="fono" data-m="recibo"></div><div class="hoja"><b>Remisión 0024</b><small>Distribuidora de ejemplo</small><table><tr><td>Caja de guantes, 4</td><td>$72.000</td></tr><tr><td>Alcohol galón, 2</td><td>$46.000</td></tr><tr><th>Total</th><th>$118.000</th></tr></table><svg viewBox="0 0 160 46"><path d="M8 32C22 4 30 6 26 26s14 10 22-6 14-4 10 8 18 6 26-6 10 14 22 4 16-12 38-8"/></svg><small>Firma del cliente</small></div></div>
+  </article>
+ </div>
+ <p class="sub" style="font-size:1rem">Los datos de estas pantallas son inventados.</p>
+</div></section>
+
+<section class="proceso" id="proceso"><div class="ancho">
+ <h2>Sabes qué se hace y cuánto cuesta antes de empezar</h2>
+ <ol class="pasos">
+  <li><h3>Me cuentas qué pasa</h3><p>Escucho lo que necesita tu negocio o reviso tu equipo. El diagnóstico no tiene costo.</p></li>
+  <li><h3>Recibes la cotización</h3><p>Con el trabajo, el valor y el tiempo de entrega. Si es una agenda, también ves una muestra con tu logo.</p></li>
+  <li><h3>Hago el trabajo</h3><p>A domicilio en Bogotá o de forma remota. Los sistemas arrancan con el 50% de anticipo; en los equipos, primero respaldo tu información.</p></li>
+  <li><h3>Te lo entrego funcionando</h3><p>Lo probamos juntos, te explico cómo usarlo y quedo disponible para tus dudas.</p></li>
+ </ol>
+</div></section>
+
+<section class="precios" id="precios"><div class="ancho">
+ <h2>Las agendas se pagan una sola vez</h2>
+ <div class="tabla">
+  <div class="fila"><h3 class="g">Agenda independiente</h3><p>Para quien atiende por su cuenta: link de reservas, panel de citas y diseño con tu logo.</p><p class="valor">$400.000<small>pago único</small></p></div>
+  <div class="fila"><h3 class="g">Agenda para equipo</h3><p>Para spas y barberías con varias personas: cada una ve sus citas y tú las ves todas.</p><p class="valor">$500.000<small>pago único</small></p></div>
+  <div class="fila"><h3 class="g">Tablero de turnos</h3><p>En televisor, en el celular de cada empleado o en los dos. El valor depende de tu equipo y de lo que quieras controlar.</p><p class="valor">A cotizar<small>según tu negocio</small></p></div>
+  <div class="fila"><h3 class="g">Páginas web y otros sistemas</h3><p>Sitios, recibos digitales, automatizaciones e informes. Primero ves qué incluye y cuánto cuesta.</p><p class="valor">A cotizar<small>pago único</small></p></div>
+  <div class="fila"><h3 class="g">Soporte técnico</h3><p>Computadores, consolas, redes e impresoras. Reviso el equipo y te digo el valor antes de tocarlo.</p><p class="valor">A cotizar<small>diagnóstico sin costo</small></p></div>
+ </div>
+ <p class="incluye">Las agendas incluyen instalación, explicación y un mes de soporte. Después el soporte es opcional: $50.000 al mes.</p>
+</div></section>
+
+<section class="perfil" id="perfil"><div class="ancho">
+ <div class="pf"><h2>Detrás de Laora Tech está Laura Ortiz</h2><p>Soy técnica profesional en Computación, tecnóloga en Desarrollo de Software y estudiante de Ingeniería en Sistemas en la ETITC. Hablas conmigo desde la primera pregunta hasta el soporte.</p>
+  <div class="hab"><p><b>Desarrollo</b>JavaScript, Python, Node.js, HTML, CSS y Google Apps Script</p><p><b>Datos</b>SQL, MongoDB, Google Sheets, Power BI y Looker Studio</p><p><b>Soporte</b>Hardware, software, redes y sistemas operativos</p></div></div>
+ <ol class="linea">
+  <li><time>2026 a hoy</time><b>Laora Tech</b><span>Agendas, recibos digitales, páginas web y soporte para negocios de Bogotá.</span></li>
+  <li><time>2025 a 2026</time><b>Empresa de Recaudo Bogotá S.A.</b><span>Práctica de nueve meses: inventario tecnológico, soporte a usuarios, bases de datos y copias de seguridad.</span></li>
+  <li><time>2025 a 2026</time><b>Tecnología en Desarrollo de Software</b><span>ETITC</span></li>
+  <li><time>2022 a 2025</time><b>Técnico Profesional en Computación</b><span>ETITC</span></li>
+  <li><time>2024 a 2026</time><b>Cisco Networking Academy</b><span>Seguridad y protección digital, análisis de datos y Python.</span></li>
+ </ol>
+</div></section>
+
+<section class="cierre" id="contacto"><div class="ancho">
+ <h2>¿Tu negocio necesita un sistema o tu equipo está fallando?</h2>
+ <div><p>Cuéntame qué pasa y te respondo con una cotización. Atiendo en Bogotá a domicilio y también de forma remota.</p><a class="boton" data-wa="Hola Laura, vi tu página y necesito ayuda con esto:">Escribirme ahora</a><p style="margin-top:18px">También por correo: <a href="mailto:lauraortizcorp@gmail.com">lauraortizcorp@gmail.com</a></p></div>
+</div></section>
+</main>
+<footer><div class="ancho"><span>Laora Tech, Bogotá, Colombia</span><a href="#inicio">Volver arriba</a></div></footer>
+
+<script>
+/* ====== CAMBIA SOLO ESTA LÍNEA: 57 + tu número de trabajo, sin espacios. Ej: "573001234567" ====== */
+const WHATSAPP = "";
+
+const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
+const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const espera=ms=>new Promise(r=>setTimeout(r,quieto?Math.min(ms,60):ms));
+
+/* contacto */
+const CORREO="lauraortizcorp@gmail.com"; // se usa mientras WHATSAPP esté vacío
+$$("[data-wa]").forEach(a=>{const t=encodeURIComponent(a.dataset.wa);
+  if(WHATSAPP){a.href=`https://wa.me/${WHATSAPP}?text=${t}`;a.target="_blank";a.rel="noopener"}
+  else a.href=`mailto:${CORREO}?subject=Laora%20Tech&body=${t}`});
+$$(".boton").forEach(b=>b.addEventListener("pointerenter",e=>{const r=b.getBoundingClientRect();b.style.setProperty("--x",e.clientX-r.left+"px");b.style.setProperty("--y",e.clientY-r.top+"px")}));
+
+/* piezas de pantalla */
+const prog=n=>`<div class="prog">${["Servicio","Fecha y hora","Tus datos"].map((t,i)=>`<span class="${i<=n?"on":""}">${t}</span>`).join("")}</div>`;
+const srv=(n,t,p,sel,tag="div",x="")=>`<${tag} class="srv ${sel?"sel":""}" ${x}><span><b>${n}</b><small>${t}</small></span><i>${p}</i></${tag}>`;
+const cab=(t,sello,nom,lema)=>`<div class="cab"></div>${sello}<div class="nom">${nom}</div><div class="lema">${lema}</div>`;
+const img=(s)=>`<img class="sello" src="${s}" alt="">`;
+const tijera=`<svg class="sello" viewBox="0 0 48 48" fill="none" stroke="#E2BE6D" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="36" r="6"/><circle cx="36" cy="36" r="6"/><path d="M16 31 34 5M32 31 14 5"/></svg>`;
+const BRILLO="assets/brillo-anni.webp",MAHALA="assets/mahala.webp";
+const DN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const prox=[];for(let d=new Date(),i=0;prox.length<5;i++){d=new Date(Date.now()+864e5*(i+1));if(d.getDay())prox.push(d)}
+const dias=(sel,tag="span")=>`<div class="dias">${prox.map((d,i)=>`<button type="button" ${tag==="span"?'tabindex="-1"':""} class="${i===sel?"sel":""}" data-d="${i}">${DN[d.getDay()]}<b>${d.getDate()}</b></button>`).join("")}</div>`;
+const horas=(l,sel,tag="span")=>`<div class="hs">${l.map((h,i)=>`<button type="button" ${tag==="span"?'tabindex="-1"':""} class="${i===sel?"sel":""}" data-h="${i}">${h}</button>`).join("")}</div>`;
+const muestras={
+ brillo1:`<div class="vista t-brillo">${cab(0,img(BRILLO),"Brillo Anni","Uñas bonitas, corazón contento")}<div class="cuerpo">${prog(0)}<div class="preg">¿Qué te quieres hacer?</div>${srv("Baño acrílico o polygel","2 h","Desde $102.000")}${srv("Base rubber con semi","1 h 30 min","Desde $50.000")}${srv("Semipermanente","1 h 30 min","Desde $46.000",1)}${srv("Pedicure tradicional","1 h 10 min","Desde $26.000")}${srv("Retoque acrílico","2 h 30 min","Desde $82.000")}</div></div>`,
+ brillo2:`<div class="vista t-brillo">${cab(0,img(BRILLO),"Brillo Anni","Uñas bonitas, corazón contento")}<div class="cuerpo">${prog(1)}<div class="preg">Elige el día y la hora</div>${dias(0)}${horas(["9:00 a. m.","9:30 a. m.","9:40 a. m.","2:00 p. m.","2:40 p. m.","3:10 p. m.","4:20 p. m.","5:00 p. m.","6:00 p. m."],4)}<span class="accion">Continuar</span></div></div>`,
+ recibo:`<div class="vista" style="background:#F6F3FA"><div class="kcab" style="background:#4A1A8C">Remisiones<b>Nueva remisión</b></div><div class="cuerpo"><div class="campo"><small>Cliente</small>Tienda La Esquina</div>${srv("Caja de guantes","Quedan 38","4")}${srv("Alcohol galón","Quedan 5, stock bajo","2")}<div class="campo" style="display:flex;justify-content:space-between"><span>Total</span><b>$118.000</b></div><div class="campo"><small>Firma del cliente</small><svg viewBox="0 0 160 46" style="height:3.4em;display:block" fill="none" stroke="#4A1A8C" stroke-width="2.6" stroke-linecap="round"><path d="M8 32C22 4 30 6 26 26s14 10 22-6 14-4 10 8 18 6 26-6 10 14 22 4 16-12 38-8"/></svg></div><span class="accion" style="background:#C9183A">Enviar por WhatsApp</span></div></div>`,
+ barba1:`<div class="vista t-barba">${cab(0,tijera,"Barbería","Tu corte, a tu hora")}<div class="cuerpo">${prog(0)}<div class="promo">Promo de martes: corte y barba por $35.000</div>${srv("Corte clásico","40 min","$25.000")}${srv("Corte y barba","1 h","$40.000",1)}${srv("Perfilado de barba","25 min","$18.000")}${srv("Cejas","10 min","$8.000")}${srv("Corte niño","35 min","$22.000")}</div></div>`,
+ barba2:`<div class="vista t-barba">${cab(0,tijera,"Barbería","Tu corte, a tu hora")}<div class="cuerpo">${prog(1)}<div class="preg">¿Con quién?</div>${srv("Andrés","Degradados y barba","",1)}${srv("Mateo","Corte clásico y niños","")}<div class="preg" style="margin-top:.5em">Hora</div>${horas(["10:00","10:40","11:20","2:00","3:00","4:40"],4)}<span class="accion">Reservar turno</span></div></div>`
+};
+$$("[data-m]").forEach(f=>f.innerHTML=`<div class="pant" inert>${muestras[f.dataset.m]}</div>`);
+
+/* recorrido Mahala */
+const SV=[["Manicure tradicional","40 min",20000],["Manicure semipermanente","1 h",45000],["Manicure semi con rubber","1 h",55000],["Montura de acrílico","2 h",110000]];
+const HO=["9:00 a. m.","10:20 a. m.","11:00 a. m.","2:00 p. m.","3:30 p. m.","4:40 p. m."];
+const pesos=n=>"$"+n.toLocaleString("es-CO");
+const cli=$("#cli"),pan=$("#pan"),gb=$$("#guia button");
+let est={p:0,s:-1,d:0,h:-1},hecho=null,turno=0;
+function pintaCli(anim=true){
+ const {p,s,d,h}=est;let c;
+ if(p===0)c=`<div class="preg">¿Qué te quieres hacer?</div>${SV.map((x,i)=>srv(x[0],x[1],"Desde "+pesos(x[2]),i===s,"button",`type="button" data-s="${i}"`)).join("")}<button type="button" class="accion" data-go="1" ${s<0?"disabled":""}>Elegir día y hora</button>`;
+ if(p===1)c=`<div class="preg">Elige el día y la hora</div>${dias(d,"b")}${horas(HO,h,"b")}<button type="button" class="accion" data-go="2" ${h<0?"disabled":""}>Continuar</button>`;
+ if(p===2)c=`<div class="preg">Tus datos</div><div class="campo"><small>Nombre</small>Valeria Gómez</div><div class="campo"><small>WhatsApp</small>300 000 0000</div><div class="campo"><small>Tu cita</small><b>${SV[s][0]}</b><br>${DN[prox[d].getDay()]} ${prox[d].getDate()}, ${HO[h]}</div><button type="button" class="accion" data-go="3">Confirmar cita</button>`;
+ if(p===3)c=`<div class="preg">Tu cita quedó agendada</div><div class="campo"><small>${DN[prox[d].getDay()]} ${prox[d].getDate()}, ${HO[h]}</small><b>${SV[s][0]}</b></div><p style="color:#5f5a5e">Mahala ya recibió tu cita.</p>`;
+ cli.innerHTML=`<div class="vista t-mahala">${cab(0,img(MAHALA),"Mahala","Spa de uñas y pestañas")}<div class="cuerpo"><div>${prog(Math.min(p,2))}</div><div class="${anim?"entra":""}" style="flex:1;display:flex;flex-direction:column">${c}</div></div></div>`;
+ gb.forEach((b,i)=>{b.classList.toggle("on",i===p);b.setAttribute("aria-current",i===p?"step":"false")});
+ $("#colA").classList.toggle("quieta",p===3);$("#colB").classList.toggle("quieta",p!==3);
+}
+function pintaPan(nueva){
+ const base=[{h:"9:40 a. m.",n:"Lorena Ruiz",s:"Pedi-spa",v:50000},{h:"1:00 p. m.",n:"Tatiana Mora",s:"Pestañas clásicas",v:80000}];
+ const min=h=>{const [a,b]=h.split(/[: ]/).map(Number);return(a%12+(h.includes("p.")?12:0))*60+b};
+ const l=(nueva?[...base,nueva]:base).sort((a,b)=>min(a.h)-min(b.h));
+ pan.innerHTML=`${nueva?`<div class="notif"><b>Nueva cita</b><br>${nueva.n}, ${nueva.h}</div>`:""}<div class="vista" style="background:#F5F6F8"><div class="pcab"><img src="${MAHALA}" alt=""><span><b>Mi panel de citas</b>${nueva?nueva.dia:"Próximas citas"}</span></div><div class="cuerpo"><div class="res"><div>Citas<b>${l.length}</b></div><div>Estimado<b>${pesos(l.reduce((a,x)=>a+x.v,0))}</b></div></div>${l.map(x=>`<div class="tarj ${x===nueva?"nva":""}"><b>${x.h}, ${x.n}</b><small>${x.s}</small><div class="fila2"><span>WhatsApp</span><span>Confirmar</span></div></div>`).join("")}</div></div>`;
+}
+function ir(p){
+ if(p>=1&&est.s<0)est.s=1;if(p>=2&&est.h<0)est.h=3;est.p=p;pintaCli();
+ pintaPan(p===3?{h:HO[est.h],n:"Valeria Gómez",s:SV[est.s][0],v:SV[est.s][2],dia:`${DN[prox[est.d].getDay()]} ${prox[est.d].getDate()}`}:null);
+}
+cli.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(e.isTrusted)turno++;const f=b.dataset;
+ if(f.s){est.s=+f.s;pintaCli(false)}else if(f.d){est.d=+f.d;pintaCli(false)}else if(f.h){est.h=+f.h;pintaCli(false)}else if(f.go)ir(+f.go)});
+gb.forEach((b,i)=>b.onclick=()=>{turno++;ir(i)});
+async function tocar(sel){const b=$(sel,cli);if(!b)return;const r=b.getBoundingClientRect(),c=cli.getBoundingClientRect(),t=document.createElement("i");t.className="toque";t.style.left=r.left-c.left+r.width*.6+"px";t.style.top=r.top-c.top+r.height/2+"px";cli.append(t);await espera(330);b.click()}
+async function recorrido(){
+ const yo=++turno,sigue=()=>yo===turno;est={p:0,s:-1,d:0,h:-1};pintaCli();pintaPan();
+ for(const [ms,s] of [[1500,'[data-s="1"]'],[1100,'[data-go="1"]'],[1300,'[data-d="1"]'],[900,'[data-h="3"]'],[1100,'[data-go="2"]'],[2000,'[data-go="3"]']]){await espera(ms);if(!sigue())return;await tocar(s)}
+}
+pintaCli(false);pintaPan();$("#otra").onclick=recorrido;
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();recorrido()}},{threshold:.35}).observe($(".escena"));
+
+/* Koketones: celular y televisor comparten los mismos datos */
+const hm=m=>new Date(Date.now()+m*6e4).toLocaleTimeString("es-CO",{hour:"numeric",minute:"2-digit"});
+const KT=[{n:"Luna",r:"Poodle",q:"Sara",e:hm(25),st:1},{n:"Toby",r:"Schnauzer",q:"Iván",e:hm(-12),st:1,t:1},{n:"Kira",r:"Shih tzu",q:"Sara",e:hm(70),st:0},{n:"Max",r:"Golden",q:"Iván",e:hm(95),st:0}];
+const ES=["En espera","En corte","Listo"];let quien="Iván";
+function koke(){
+ $("#ktv").innerHTML=KT.map(k=>`<tr class="${k.st===2?"listo":k.t?"rojo":""}"><td>${k.n}</td><td>${k.q}</td><td>${k.e}</td><td>${k.st===2?"Listo":k.t?"Demorado":ES[k.st]}</td></tr>`).join("");
+ $("#kcel").innerHTML=`<div class="vista kv"><div class="kcab">Koketones<b>Mis turnos</b></div><div class="cuerpo"><div class="cam">${["Iván","Sara"].map(q=>`<button type="button" aria-pressed="${q===quien}" data-q="${q}">${q}</button>`).join("")}</div>${KT.map((k,i)=>k.q!==quien?"":`<div class="kt ${k.t&&k.st<2?"rojo":""}"><b>${k.n}</b><small>${k.r}, entrega ${k.e}</small>${k.st<2?`<button type="button" data-k="${i}">${k.st?"Marcar listo":"Pasar a corte"}</button>`:`<div class="fin">Listo para entregar</div>`}</div>`).join("")}</div></div>`;
+}
+$("#kcel").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.q)quien=b.dataset.q;else KT[+b.dataset.k].st++;koke()});
+koke();const rel=()=>$("#reloj").textContent=hm(0);rel();setInterval(rel,20000);
+
+/* recorrido de la página */
+const lams=$$(".lam"),pasos=$(".pasos"),cabz=$("#cab");
+function alMover(){
+ cabz.classList.toggle("baja",scrollY>40);
+ const r=pasos.getBoundingClientRect();pasos.style.setProperty("--av",Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(innerHeight*.45+(innerWidth<=1020?r.height*.6:0)))));
+ if(innerWidth>1020&&!quieto)lams.forEach((l,i)=>{const s=lams[i+1];if(!s)return;const k=Math.min(1,Math.max(0,1-(s.getBoundingClientRect().top-92)/l.offsetHeight));l.style.transform=`scale(${1-k*.07})`;l.style.filter=k>.01?`brightness(${1-k*.5})`:""});
+}
+addEventListener("scroll",()=>requestAnimationFrame(alMover),{passive:true});addEventListener("resize",alMover);alMover();
+if(matchMedia("(hover:hover)").matches&&!quieto)addEventListener("pointermove",e=>{const d=$("#duo").style;d.setProperty("--mx",(e.clientX/innerWidth*2-1).toFixed(3));d.setProperty("--my",(e.clientY/innerHeight*2-1).toFixed(3))},{passive:true});
+
+/* fondo vivo: seda en morado, rojo y dorado (WebGL, sin librerías) */
+(()=>{const c=$("#fondo"),g=c.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"});if(!g)return;
+const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}",fs=`precision highp float;uniform vec2 r,m;uniform float t,s;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float f(vec2 p){return n(p)*.6+n(p*2.03+7.)*.28+n(p*4.1+3.)*.12;}
+void main(){vec2 u=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);u+=m*.06;float a=t*.05;
+vec2 q=vec2(f(u*.9+vec2(a,s)),f(u*.9+vec2(5.2-a,1.3+s*.6)));
+float v=f(u*.8+q*2.1+vec2(-a*.7,a*.4));float o=sin((v*5.2+u.x*.9-u.y*.6+s*1.4)*3.1416);
+float pl=smoothstep(-.7,1.,o);vec3 k=vec3(.035,.022,.045);
+vec3 mo=vec3(.27,.075,.56),ro=vec3(.62,.05,.17);float w=smoothstep(.38,.66,q.x+.10*sin(s*2.));
+vec3 col=mix(k,mix(mo,ro,w),pl*pl*.95);
+float hilo=pow(1.-abs(o-.86),26.)*smoothstep(.45,.62,q.y);col+=vec3(.95,.66,.2)*hilo*.55;
+col+=(h(gl_FragCoord.xy+t)-.5)*.018;gl_FragColor=vec4(col,1.);}`;
+const sh=(y,x)=>{const o=g.createShader(y);g.shaderSource(o,x);g.compileShader(o);return o},pr=g.createProgram();
+g.attachShader(pr,sh(g.VERTEX_SHADER,vs));g.attachShader(pr,sh(g.FRAGMENT_SHADER,fs));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return;g.useProgram(pr);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(pr,0,"p");g.vertexAttribPointer(g.getAttribLocation(pr,"p"),2,g.FLOAT,false,0,0);
+const U=k=>g.getUniformLocation(pr,k),ur=U("r"),um=U("m"),ut=U("t"),us=U("s");let mx=0,my=0,x=0,y=0,sc=0,ult=0;
+const med=()=>{const e=innerWidth<720?.5:.6;c.width=innerWidth*e;c.height=innerHeight*e;g.viewport(0,0,c.width,c.height)};med();addEventListener("resize",()=>{med();if(quieto)dib(9000)});
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2},{passive:true});
+function dib(T){x+=(mx-x)*.05;y+=(my-y)*.05;sc+=(scrollY/innerHeight*.32-sc)*.08;g.uniform2f(ur,c.width,c.height);g.uniform2f(um,x,y);g.uniform1f(ut,T/1000+20);g.uniform1f(us,sc);g.drawArrays(g.TRIANGLES,0,3)}
+if(quieto){dib(9000);return}
+(function b(T){requestAnimationFrame(b);if(document.hidden||T-ult<30)return;ult=T;dib(T)})(0)})();
+</script>
+</body>
+</html>
