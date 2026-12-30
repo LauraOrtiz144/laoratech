@@ -420,7 +420,10 @@ function alMover(){
 addEventListener("scroll",()=>requestAnimationFrame(alMover),{passive:true});addEventListener("resize",alMover);alMover();
 if(matchMedia("(hover:hover)").matches&&!quieto)addEventListener("pointermove",e=>{const d=$("#duo").style;d.setProperty("--mx",(e.clientX/innerWidth*2-1).toFixed(3));d.setProperty("--my",(e.clientY/innerHeight*2-1).toFixed(3))},{passive:true});
 
-/* fondo vivo: seda en morado, rojo y dorado (WebGL, sin librerías) */
+
+
+
+ 
 (()=>{const c=$("#fondo"),g=c.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"});if(!g)return;
 const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}",fs=`precision highp float;uniform vec2 r,m;uniform float t,s;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
